@@ -2542,7 +2542,7 @@ class Lorax {
     try { svc = await withTimeout(gatt.getPrimaryService(SVC), 10000, 'service'); } catch(e){ e.code = 'noservice'; throw e; }
     if (!quick){ const first = !devList().some(d => d.id === this.dev.id); if (first) st('pair'); // a phone that never paired with this Peak may show a pairing prompt: give the person time to tap Pair
       try { const v = await svc.getCharacteristic(VERSION); await withTimeout(v.readValue(), first ? 25000 : 5000, 'gatt'); } catch(e){} } // triggers bonding (already bonded on a reconnect)
-    const cmd = await svc.getCharacteristic(CMD), rep = await svc.getCharacteristic(REPLY);
+    const cmd = await withTimeout(svc.getCharacteristic(CMD), 8000, 'gatt'), rep = await withTimeout(svc.getCharacteristic(REPLY), 8000, 'gatt'); // these could hang forever on a half-dead link (stuck on Reconnecting…)
     if (this.rep && this._onRep){ try { this.rep.removeEventListener('characteristicvaluechanged', this._onRep); } catch(e){} }
     this._onRep = e => this._onReply(e.target.value);
     rep.addEventListener('characteristicvaluechanged', this._onRep);
@@ -3698,8 +3698,24 @@ async function autoReconnect(){
     if (document.hidden){ setConnUI('error', { title:'Connection paused', msg:'Emberline was in the background. It reconnects when you come back.' }); return; }
     if (await connectLast({ scan: n >= 3 ? 4000 : 0 })) return;
   }
-  if (run === reconnectRun) clog('gave up reconnecting');
+  if (run === reconnectRun){ clog('gave up reconnecting'); slowRetry(run); }
   if (run === reconnectRun) setConnUI('error', { title:'Lost connection to your Peak', msg: IS_APP ? 'It may have gone to sleep, moved out of range, or connected to the Puffco app. Wake it and Emberline reconnects on its own.' : 'It may have gone to sleep, moved out of range, or connected to the Puffco app. Wake it and tap Try again.' });
+}
+// after the quick tries: keep trying quietly every 20 s while Emberline is open (for up to 30 min), so waking the Peak
+// reconnects it without a tap. The iPhone app doesn't need this: it keeps a standing connect of its own
+function slowRetry(run){
+  if (IS_APP) return;
+  const until = Date.now() + 30 * 60000;
+  const tick = async () => {
+    if (run !== reconnectRun || manualDisconnect || S.mode === 'live' || store.autoConnect === false || !store.lastDeviceName || Date.now() > until) return;
+    if (!document.hidden && C.state !== 'connecting' && C.state !== 'reconnecting'){
+      clog('slow retry');
+      try { if (await connectLast({ scan: 3000 })){ toast('Reconnected 🔥'); return; } } catch(e){}
+      if (run !== reconnectRun || S.mode === 'live') return;
+    }
+    setTimeout(tick, 20000);
+  };
+  setTimeout(tick, 20000);
 }
 // background scan used for instant reconnects (Path browser supports this)
 async function scanForPeak(name, ms, id){
