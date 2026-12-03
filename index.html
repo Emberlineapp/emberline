@@ -10,9 +10,13 @@
 .spl-mark .fill{animation:splRise 1.3s cubic-bezier(.55,0,.25,1) .15s both}
 .spl-mark .tip{animation:splFlick 1.6s ease-in-out 1.4s infinite}
 .spl-word{font:700 26px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;text-transform:uppercase;
-.spl-beta{margin-top:-6px;padding:3px 10px;border-radius:99px;font:800 11px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e9d8ff;background:#7300ff55;box-shadow:inset 0 0 0 1px #b46bff88}.spl-beta[hidden]{display:none}
   background:linear-gradient(180deg,#fff,#d9d3e6);-webkit-background-clip:text;background-clip:text;color:transparent;
   opacity:0;animation:splUp .6s ease-out .55s forwards}
+.spl.xm::before{background:radial-gradient(circle,rgba(232,51,63,.28),rgba(31,163,90,.12) 48%,transparent 70%)}.spl.xm .spl-bar i{background:linear-gradient(90deg,transparent,#e8333f,#1fa35a,transparent)}
+.spl-snow{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff9;pointer-events:none;animation:splSnow linear infinite}@keyframes splSnow{to{transform:translateY(calc(100vh + 20px))}}
+.spl-xm{font:700 13px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.28em;margin-right:-.28em;text-transform:uppercase;color:#ff6b75;text-shadow:0 0 14px rgba(232,51,63,.6)}
+@media (prefers-reduced-motion:reduce){.spl-snow{display:none}}
+.spl-beta{margin-top:-6px;padding:3px 10px;border-radius:99px;font:800 11px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e9d8ff;background:#7300ff55;box-shadow:inset 0 0 0 1px #b46bff88}.spl-beta[hidden]{display:none}
 .spl-bar{width:120px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;animation:splUp .5s ease-out .8s forwards}
 .spl-bar i{display:block;width:40%;height:100%;border-radius:2px;background:linear-gradient(90deg,transparent,#b06bff,#7300ff,transparent);animation:splSlide 1.1s ease-in-out infinite}
 .spl-note{min-height:18px;font:500 13px -apple-system,system-ui,sans-serif;color:rgba(255,255,255,.55);opacity:0;transition:opacity .3s}
@@ -148,6 +152,11 @@ window.emberSplashNote=function(txt){var n=document.getElementById('splNote');if
 function onLoad(){loaded=true;check();tick=setInterval(check,150)}
 if(document.readyState==='complete')onLoad();else window.addEventListener('load',onLoad);setTimeout(hide,7000)})();
 // Halloween: Oct 31 (or ?halloween to try it): orange fire, a face on the flame, bats flying past, a web in the corner
+(function(){var d=new Date();if(!((d.getMonth()===11&&d.getDate()>=20&&d.getDate()<=26)||/[?&]xmas/.test(location.search)))return;
+var el=document.getElementById('spl');if(!el)return;el.classList.add('xm');window.emberSplashMin=2400;
+var st=el.querySelectorAll('#splG stop');if(st.length===3){st[0].setAttribute('stop-color','#0d5c2e');st[1].setAttribute('stop-color','#e8333f');st[2].setAttribute('stop-color','#ffe0e0')}
+for(var i=0;i<40;i++){var f=document.createElement('i');f.className='spl-snow';var sz=2+Math.random()*5;f.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;opacity:'+(.35+Math.random()*.6).toFixed(2)+';animation-duration:'+(3+Math.random()*4).toFixed(1)+'s;animation-delay:-'+(Math.random()*6).toFixed(1)+'s';el.appendChild(f)}
+var t=document.createElement('span');t.className='spl-xm';t.textContent='Happy Holidays';var bar=el.querySelector('.spl-bar');if(bar)bar.parentNode.insertBefore(t,bar)})();
 (function(){var d=new Date();if(!(d.getMonth()===9&&d.getDate()===31)&&!/[?&]halloween/.test(location.search))return;
 var el=document.getElementById('spl');if(!el)return;el.classList.add('hw');window.emberSplashMin=2400;
 var st=el.querySelectorAll('#splG stop');if(st.length===3){st[0].setAttribute('stop-color','#4a1400');st[1].setAttribute('stop-color','#ff6a00');st[2].setAttribute('stop-color','#ffd27a')}
@@ -338,6 +347,11 @@ section.view>*{min-width:0}
 .prem-bnrs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.prem-bnr{height:44px;border:0;border-radius:10px;position:relative;cursor:pointer;box-shadow:inset 0 0 0 1px #fff2}.prem-bnr span{position:absolute;left:6px;bottom:3px;font:700 11px var(--f-round,system-ui);color:#fff;text-shadow:0 1px 4px #000c}.prem-bnr.on{box-shadow:0 0 0 2px var(--fg),inset 0 0 0 1px #fff4}
 .dbl-big{font:900 64px/1 var(--f-round,system-ui);background:linear-gradient(120deg,#ff2200,#ff9900,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #ff990088)}
 .dbl-note{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:300;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#ff2200,#ff9900 60%,#ffd23f);color:#1d0a00;box-shadow:0 10px 30px #0008;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer;max-width:520px;margin:0 auto}
+.snow-fx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}.snow-fx i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px #ffffff88;animation:snowFall linear infinite}
+@keyframes snowFall{to{transform:translate(var(--dx,0),calc(100vh + 24px))}}
+@media (prefers-reduced-motion:reduce){.snow-fx{display:none}}
+.scheme.xm-tile{box-shadow:inset 0 0 0 1.5px #e8333f66}.scheme.xm-tile small{display:block;font-size:10.5px;color:#4ade80;font-weight:700}
+.dbl-note.xm{background:linear-gradient(120deg,#b3121f,#e8333f 45%,#1fa35a);color:#fff}.dbl-note.xm small{color:#ffe9e9}
 .dbl-note.bdg{background:linear-gradient(120deg,#1a7fd6,#26c0e0 50%,#ffd23f);color:#04121f}.dbl-note.bdg small{color:#0b2a3a}
 .dbl-note.sx{background:linear-gradient(120deg,#0fa37f,#2bd9ff 55%,#ffd23f);color:#04201a}
 .dbl-note.ed{background:linear-gradient(120deg,#5b00c9,#b46cff 45%,#2bd9ff);color:#fff}.dbl-note.ed small{color:#f1e6ff}
@@ -4622,9 +4636,12 @@ const THEMES = [
   { id:'forest', n:'Forest', dark:true, v:{tint2:'#12b3a0',bg:'#070b08',surface:'#172019','surface-2':'#1f2b21',line:'#2d3d2f',fg:'#eaf3e6',muted:'#9db39a',accent:'#a3e635','accent-ink':'#142005'} },
   { id:'paper', n:'Paper', dark:false, v:{tint2:'#7aa2ff',bg:'#f3f1f7',surface:'#ffffff','surface-2':'#ebe7f2',line:'#d9d3e4',fg:'#1c1826',muted:'#6c6680',accent:'#d8621a','accent-ink':'#ffffff'} },
   { id:'sky', n:'Sky', dark:false, v:{tint2:'#a35cff',bg:'#eef4fa',surface:'#ffffff','surface-2':'#e1ebf5',line:'#cbd9e8',fg:'#122033',muted:'#5d7189',accent:'#2563eb','accent-ink':'#ffffff'} },
+  { id:'holiday', n:'Holiday', dark:true, season:true, v:{tint2:'#1fa35a',bg:'#0b0607',surface:'#1d1013','surface-2':'#27161a',line:'#3e2329',fg:'#fbf1ee',muted:'#c4a8a4',accent:'#e8333f','accent-ink':'#ffffff'} },
   { id:'auto', n:'Match phone', dark:null, v:null },
   { id:'gold', n:'Aurum', dark:true, gold:true, v:{tint2:'#ffdf8a',bg:'#080604',surface:'#17120a','surface-2':'#211a0e',line:'#3a2e16',fg:'#fbf3df',muted:'#c2ad7d',accent:'#e9bb4f','accent-ink':'#1c1303'} }
 ];
+// the Holiday theme is only around for the season: December through Jan 6 (or ?holiday to try it)
+const holidayOn = () => { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6) || /[?&]holiday/.test(location.search); };
 const goldUnlockedNow = () => (IS_TEST && window.EMBER_GOLD_BYPASS) || blinkerCount() >= GOLD_GOAL || store.goldUnlocked;
 const SEM_DARK = {good:'#30d158',warn:'#ffd60a',bad:'#ff453a','glass-edge':'rgba(255,255,255,.16)','glass-hi':'rgba(255,255,255,.22)'}, SEM_LIGHT = {good:'#34c759',warn:'#d69e00',bad:'#ff3b30','glass-edge':'rgba(255,255,255,.7)','glass-hi':'rgba(255,255,255,.9)'};
 const COCKPIT = { bg:'#03060f', surface:'#0a1530', 'surface-2':'#0e1d40', line:'#1b3368', fg:'#eef3fc', muted:'#8ea3c7', accent:'#2a7bff', 'accent-ink':'#ffffff', tint2:'#e8261c', good:'#2fd07a', warn:'#ffc400', bad:'#ff3b30', 'glass-edge':'#1b3368', 'glass-hi':'rgba(255,255,255,.06)' };
@@ -4764,10 +4781,20 @@ function eggPop(){
   const opened = Date.now(); // ignore leftover taps from spamming the title
   el.querySelector('#eggGo').addEventListener('click', () => { if (Date.now() - opened > 700) close(); });
 }
+// Holiday theme: soft snow falling behind everything (nothing to tap, and none with reduced motion)
+function holidaySnow(on){
+  let el = document.getElementById('snowFx');
+  if (!on){ if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement('div'); el.id = 'snowFx'; el.className = 'snow-fx'; el.setAttribute('aria-hidden', 'true');
+  let h = ''; for (let i = 0; i < 34; i++){ const sz = 2 + Math.random() * 4.5; h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;opacity:${(.25 + Math.random() * .5).toFixed(2)};--dx:${(Math.random() * 60 - 30).toFixed(0)}px;animation-duration:${(9 + Math.random() * 12).toFixed(1)}s;animation-delay:-${(Math.random() * 20).toFixed(1)}s"></i>`; }
+  el.innerHTML = h; document.body.appendChild(el);
+}
 function applyTheme(){
   const root = document.documentElement;
   let t = THEMES.find(x => x.id === store.theme) || THEMES[0];
   if (t.gold && !goldUnlockedNow()) t = THEMES.find(x => x.id === 'orchid');   // locked: fall back
+  if (t.season && !holidayOn()) t = THEMES[0]; // the season's over
   const keys = ['bg','surface','surface-2','line','fg','muted','accent','accent-ink','good','warn','bad','tint2','glass-edge','glass-hi'];
   keys.forEach(k => root.style.removeProperty('--'+k));
   if (t.v){
@@ -4777,7 +4804,8 @@ function applyTheme(){
   } else { root.removeAttribute('data-user-theme'); root.style.removeProperty('color-scheme'); }
   setTimeout(setStatusBar, 0);
   root.toggleAttribute('data-gold', !!t.gold);
-  if (store.accent && !t.gold){
+  root.toggleAttribute('data-holiday', t.id === 'holiday'); holidaySnow(t.id === 'holiday');
+  if (store.accent && !t.gold && !t.season){ // Aurum and Holiday keep their own colors
     root.style.setProperty('--accent', store.accent);
     const [r,g,b] = hexBytes(store.accent); const lum = (0.299*r+0.587*g+0.114*b)/255;
     root.style.setProperty('--accent-ink', lum > .6 ? '#15121a' : '#ffffff');
@@ -5022,7 +5050,7 @@ function drawSettings(){
   try { const av = $('#appVer'); av.hidden = !IS_APP; if (IS_APP) av.textContent = `Emberline for iPhone · Beta${window.EMBER_APP.version ? ' · version ' + window.EMBER_APP.version : ''}`; } catch(e){}
   try { drawCelDev(); } catch(e){}
   try { const tb = $('#appTestBtn'); tb.hidden = !(IS_APP && realRich()); tb.onclick = () => { if (realRich()) window.EMBER_APP.post('site', { test:true }); }; } catch(e){} // the developer only: the test build has the test tools
-  $('#themeList').innerHTML = THEMES.map(t => {
+  $('#themeList').innerHTML = THEMES.filter(t => !t.season || holidayOn()).map(t => {
     if (t.gold){
       const n = Math.max(0, Math.min(blinkerCount(), GOLD_GOAL)), open = goldUnlockedNow(), pct = n / GOLD_GOAL;
       return `<button class="scheme gold-tile${open ? ' open' : ''}" data-theme-id="gold" aria-pressed="${store.theme === 'gold'}">
@@ -5032,7 +5060,7 @@ function drawSettings(){
     }
     const v = t.v || THEMES[0].v, v2 = t.v || THEMES[4].v;
     const bars = t.v ? [v.bg, v.surface, v.accent, v.fg] : [THEMES[0].v.bg, THEMES[0].v.accent, v2.bg, v2.accent];
-    return `<button class="scheme" data-theme-id="${t.id}" aria-pressed="${store.theme===t.id}"><span class="bars">${bars.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${t.n}</b></button>`;
+    return `<button class="scheme${t.season ? ' xm-tile' : ''}" data-theme-id="${t.id}" aria-pressed="${store.theme===t.id}"><span class="bars">${bars.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${t.season ? '🎄 ' : ''}${t.n}</b>${t.season ? '<small>Limited</small>' : ''}</button>`;
   }).join('');
   const acc = store.accent || getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
   $('#accColor').value = /^#[0-9a-f]{6}$/i.test(acc) ? acc : '#ff9d4d'; $('#accSw').style.background = 'var(--accent)';
@@ -8796,6 +8824,20 @@ function dblPop(force){
 (function dblWait(n){ if (!dblNow() || n > 60) return; const busy = greetOpen || document.getElementById('spl') || document.querySelector('.egg') || [...document.querySelectorAll('.welcome, #welcome')].some(w => !w.hidden && getComputedStyle(w).display !== 'none' && w.childElementCount > 0);
   if (busy || store.wnSeen !== WN_VER) setTimeout(() => dblWait(n + 1), 1500); else if (store.dblSeen !== dblNow().id) dblPop(); else dblNote(); })(0);
 // a notification banner every time you open the app while Double RP is on (the big popup only shows once)
+// Holiday theme: a one-time banner during the season. Tap it to turn the theme on
+function xmNote(force){
+  if (document.getElementById('xmNote') || (!force && (store.xmNoteSeen === new Date().getFullYear() || !holidayOn() || store.theme === 'holiday'))) return;
+  const el = document.createElement('div'); el.id = 'xmNote'; el.className = 'dbl-note xm'; el.setAttribute('role', 'status');
+  el.innerHTML = `<b>🎄</b><span><b>The Holiday theme is here</b><small>Red, green and a little snow, for the season only. Tap to turn it on</small></span>`;
+  document.body.appendChild(el); buzz([30, 40, 30]); store.xmNoteSeen = new Date().getFullYear(); save();
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+  const hide = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); };
+  el.onclick = () => { hide(); store.theme = 'holiday'; save(); applyTheme(); try { drawSettings(); } catch(e){} toast('Happy holidays 🎄'); };
+  setTimeout(hide, 9000);
+}
+(function xmNoteWait(n){ if (store.xmNoteSeen === new Date().getFullYear() || !holidayOn() || n > 80) return;
+  const busy = greetOpen || document.getElementById('spl') || document.querySelector('.dbl-note') || document.querySelector('.egg') || [...document.querySelectorAll('.welcome, #welcome')].some(w => !w.hidden) || store.wnSeen !== WN_VER;
+  if (!busy) setTimeout(() => { if (!document.querySelector('.egg') && !greetOpen && !document.querySelector('.dbl-note')) xmNote(); else xmNoteWait(n + 1); }, 4000); else setTimeout(() => xmNoteWait(n + 1), 3000); })(0);
 // new weekly badges: a one-time banner for everyone during the week they drop. Tap it to see them
 const BDG_DROP = { id:'wk-2026-11-09', until: new Date(2026, 10, 16).getTime(), title:'New weekly badges', text:'Cloud Nine for everyone, Gold Rush and Long Haul for Premium. Only until Sunday. Tap to see' };
 function bdgNote(force){
