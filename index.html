@@ -8840,6 +8840,29 @@ function dblPop(force){
 (function dblWait(n){ if (!dblNow() || n > 60) return; const busy = greetOpen || document.getElementById('spl') || document.querySelector('.egg') || [...document.querySelectorAll('.welcome, #welcome')].some(w => !w.hidden && getComputedStyle(w).display !== 'none' && w.childElementCount > 0);
   if (busy || store.wnSeen !== WN_VER) setTimeout(() => dblWait(n + 1), 1500); else if (store.dblSeen !== dblNow().id) dblPop(); else dblNote(); })(0);
 // a notification banner every time you open the app while Double RP is on (the big popup only shows once)
+// badges you're handed (Discord, Bug Hunter): a banner the first time this phone sees a new one. Tap it to see the badge
+const AWARD_NOTE = { discord:['💬', 'You got the Discord badge!', 'Thanks for being in the Emberline Discord. Tap to see it, and add it to your showcase'],
+  bughunter:['🐛', 'You got the Bug Hunter badge!', 'Thanks for helping make Emberline better. Tap to see it, and add it to your showcase'] };
+// Dec 7 2026: Discord members who got the badge by hand. They get the banner even on a phone that hasn't seen their badges yet
+const DISCORD_DROP = ['dukeflame','boogiejuice','btwb','cocaine','aidan_s','wes_h','ice12121','sickrippa','boutaabag','kevtheedev','cammed.chris','eevethepuppygirl','mara','ripboo','waytofadded','dexxter','420weedsetd','mariahmariee','jrep','aroig0614','floppydabz','dmoney','sidneyy.brooks','snotty','jewbear2121'];
+function awardNote(){
+  const me = LB.me; if (!me || !me.id || !Array.isArray(me.awards)) return;
+  if (document.querySelector('.dbl-note, .egg') || greetOpen || document.getElementById('spl')) return;
+  const all = store.awSeen = store.awSeen || {}, cur = me.awards.filter(a => AWARD_NOTE[a]);
+  let seen = all[me.id];
+  if (!seen){ seen = all[me.id] = cur.filter(a => !(a === 'discord' && DISCORD_DROP.includes(String(me.username || '').toLowerCase()))); save(); } // first look on this phone: what you already had isn't news
+  const k = cur.find(a => !seen.includes(a)); if (!k) return;
+  all[me.id] = seen.concat(k); save();
+  const [ic, title, text] = AWARD_NOTE[k];
+  const el = document.createElement('div'); el.className = 'dbl-note bdg'; el.setAttribute('role', 'status');
+  el.innerHTML = `<b>${ic}</b><span><b>${esc(title)}</b><small>${esc(text)}</small></span>`;
+  document.body.appendChild(el); buzz([30, 40, 30, 40, 80]);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+  const hide = () => { el.classList.remove('on'); setTimeout(() => el.remove(), 400); };
+  el.onclick = () => { hide(); show('stats'); setTimeout(() => { try { drawBadgeBook(); openBadge('sp:' + k); } catch(e){} }, 350); };
+  setTimeout(hide, 10000);
+}
+setInterval(() => { if (!document.hidden) awardNote(); }, 5000);
 // Holiday theme: a one-time banner during the season. Tap it to turn the theme on
 function xmNote(force){
   if (document.getElementById('xmNote') || (!force && (store.xmNoteSeen === new Date().getFullYear() || !holidayOn() || store.theme === 'holiday'))) return;
